@@ -4,6 +4,7 @@ import 'package:meal_app/screens/random_meal.dart';
 import '../model/category.dart';
 import '../service/api_service.dart';
 import '../widgets/category_card.dart';
+import 'favorites_screen.dart';
 import 'meals_by_category_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
@@ -47,10 +48,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         title: const Text('Категории'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Омилени рецепти',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => FavoritesScreen()),
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.casino),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RandomMealScreen())),
             tooltip: 'Random Recipe',
-          )
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const RandomMealScreen()),
+            ),
+          ),
         ],
       ),
       body: _loading

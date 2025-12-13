@@ -1,10 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:meal_app/screens/category_screen.dart';
+import 'package:meal_app/service/firebase_service.dart';
+import 'package:meal_app/service/messaging_service.dart';
+import 'firebase_options.dart';
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  await FirebaseService.init();
+
+  await NotificationService().init();
+
   runApp(const MealApp());
 }
+
+
 
 class MealApp extends StatelessWidget {
   const MealApp({super.key});

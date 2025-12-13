@@ -2,27 +2,24 @@ name: meal_app
 description: MealDB demo app for lab exercise 2
 
 environment:
-  sdk: ">=2.18.0 <3.0.0"
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-  http: ^0.13.6
-  cached_network_image: ^3.2.3
-  url_launcher: ^6.1.10
+  http: ^1.6.0
+  cached_network_image: ^3.4.1
+  url_launcher: ^6.3.0
 
-  # Firebase packages
-  firebase_core: ^2.4.0
-  cloud_firestore: ^4.5.0
-  firebase_auth: ^4.3.0
-  firebase_messaging: ^14.3.0
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  firebase_messaging: ^16.0.4
 
-  # Local notifications
-  flutter_local_notifications: ^13.0.0
-
-  # State management
+  flutter_local_notifications: ^19.5.0
   provider: ^6.0.5
+
 
 flutter:
   uses-material-design: true
